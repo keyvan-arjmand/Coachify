@@ -8,12 +8,10 @@ namespace FitaminCruler.Controllers;
 public class CrulerDataController : ControllerBase
 {
     private readonly FitaminImporter _importer;
-    private readonly AppDbContext _db;
 
-    public CrulerDataController(FitaminImporter importer, AppDbContext db)
+    public CrulerDataController(FitaminImporter importer)
     {
         _importer = importer;
-        _db = db;
     }
 
     [HttpPost("import")]
@@ -21,11 +19,6 @@ public class CrulerDataController : ControllerBase
     {
         try
         {
-            // بررسی می‌کنیم اگر دیتاها قبلا ریخته شده، دیگر کاری نکند
-            if (_db.Experiences.Any())
-            {
-                return BadRequest("دیتاها قبلا وارد شده‌اند.");
-            }
 
             await _importer.ImportExercisesAsync();
 

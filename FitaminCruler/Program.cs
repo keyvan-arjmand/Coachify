@@ -12,14 +12,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Coachify;Integrated Security=True;Trust Server Certificate=True")));
-
+builder.Services.AddHttpClient();
 // Add Controllers
 builder.Services.AddControllers();
 
 // Add Swagger/OpenAPI
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddHttpClient<FitaminImporter>();
 // اگر سرویس‌های دیگه نیاز داری، اینجا اضافه کن
 builder.Services.AddScoped<FitaminImporter>();
 
@@ -43,7 +42,6 @@ app.UseHttpsRedirection();
 
 // Map Controllers
 app.MapControllers();
-
 // =======================
 // Run the application
 // =======================
