@@ -1,0 +1,6 @@
+@FitaminCruler_HostAddress = http://localhost:5236
+
+GET {{FitaminCruler_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
