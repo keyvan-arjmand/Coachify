@@ -17,7 +17,7 @@ public class AppDbContext : IdentityDbContext<User, Role, int>
         if (!optionsBuilder.IsConfigured)
         {
             optionsBuilder.UseSqlServer(
-                "Data Source=87.248.150.247,33456;Initial Catalog=Woodchecker;User ID=sa;Password=mDp32-Ta$y6*e4;Trust Server Certificate=True");
+                "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Coachify;Integrated Security=True;Trust Server Certificate=True");
         }
     }
 
