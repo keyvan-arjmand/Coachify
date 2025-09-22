@@ -1,23 +1,25 @@
-﻿using Domain.Common;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using Domain.Common;
 using Domain.Enums;
 
 namespace Domain.Entities.Sports;
 
-public class Exercise:BaseEntity
+public class Exercise : BaseEntity
 {
-    public string Name { get; set; } = "";
+    public string FaName { get; set; } = "";
     public string EnName { get; set; } = "";
-    public string? ArName { get; set; }
-    public string Description { get; set; } = "";
-    public string? ArDescription { get; set; }
-    public string? Url { get; set; }
-    public int Gender { get; set; }
-    public int? LevelId { get; set; }
-    public string? Level { get; set; } // در GET by ID بعضی‌جا level رشته است
-    public int Duration { get; set; }
-    public bool HasEquipment { get; set; }
-    public List<int> WorkoutGroupIds { get; set; } = new();
-    public List<Equipment> Equipments { get; set; } = new();
-    public List<string> Muscles { get; set; } = new(); // GET by ID
-    public List<string> WorkoutGroups { get; set; } = new(); // GET by ID
+    public string FaDescription { get; set; } = "";
+    public Level Level { get; set; }
+    public Gender Gender { get; set; }
+    public AgeGroup AgeGroup { get; set; }
+    public int CategoryId { get; set; }
+    [ForeignKey(nameof(CategoryId))] public Category Category { get; set; } = default!;
+    public int MediaId { get; set; }
+    [ForeignKey(nameof(MediaId))] public Media Media { get; set; } = default!;
+    
+    
+    public ICollection<ExerciseEquipment> Equipments { get; set; } = [];
+    public ICollection<ExType> ExTypes { get; set; } = [];
+    public ICollection<ExFocus> ExFocus { get; set; } = [];
+    public ICollection<ExMuscle> ExMuscle { get; set; } = [];
 }
