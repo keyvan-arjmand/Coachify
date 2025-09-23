@@ -26,7 +26,7 @@ public class FitaminImporter
         {
             var filter = $@"{{
                 ""sort"":[{{""field"":""name"",""dir"":""asc""}}],
-                ""page"":{{""limit"":{limit},""offset"":{offset}}},
+                ""page"":{{""limit"":{limit},""offset"":{offset}}}, 
                 ""filters"":[]
             }}";
 
@@ -34,7 +34,7 @@ public class FitaminImporter
                       Uri.EscapeDataString(filter);
 
             var json = await _httpClient.GetStringAsync(url);
-            var response = JsonSerializer.Deserialize<ExerciseSportResponse.ExerciseResponse>(json,
+            var response = JsonSerializer.Deserialize<ExFitaDto.ExerciseResponse>(json,
                 new JsonSerializerOptions
                 {
                     PropertyNameCaseInsensitive = true
@@ -49,14 +49,13 @@ public class FitaminImporter
             foreach (var ex in response.Items)
             {
                 // اگر قبلا وارد شده، رد کن
-                if (_db.Experiences.Any(e => e.Id == ex.Id)) continue;
+                // if (_db.Experiences.Any(e => e.Id == ex.Id)) continue;
 
                 var experience = new Experience
                 {
-                    Id = ex.Id,
                     Name = ex.Name,
                     Level = 1,
-                    Description = "Imported from Fitamin API"
+                    Description = "Imported from Fitamin API",
                 };
 
                 _db.Experiences.Add(experience);
@@ -68,34 +67,34 @@ public class FitaminImporter
                     {
                         ImageThumbUrl = ex.Media.ImageThumbUrl,
                         ImageUrl = ex.Media.ImageUrl,
-                        VideoUrl = ex.Media.VideoUrl
+                        VideoUrl =string.Empty,
                     });
                 }
 
                 // Tags
-                foreach (var tag in ex.Tags.Where(tag => !_db.Tags.Any(t => t.Id == tag.Id)))
-                {
-                    _db.Tags.Add(new Tag
-                    {
-                        Id = tag.Id,
-                        Name = tag.Name,
-                        Order = 0,
-                        Created = DateTime.Now,
-                        Updated = DateTime.Now,
-                        WorkoutGroupId = 1 // موقت
-                    });
-                }
+                // foreach (var tag in ex.Tags.Where(tag => !_db.Tags.Any(t => t.Id == tag.Id)))
+                // {
+                //     _db.Tags.Add(new Tag
+                //     {
+                //         Id = tag.Id,
+                //         Name = tag.Name,
+                //         Order = 0,
+                //         Created = DateTime.Now,
+                //         Updated = DateTime.Now,
+                //         WorkoutGroupId = 1 // موقت
+                //     });
+                // }
 
                 // Muscles
-                foreach (var muscle in ex.Muscles.Where(muscle => !_db.Muscles.Any(m => m.Id == muscle.Id)))
-                {
-                    _db.Muscles.Add(new Muscle
-                    {
-                        Id = muscle.Id,
-                        Name = muscle.Name,
-                        MuscleGroupId = 1 // موقت
-                    });
-                }
+                // foreach (var muscle in ex.Muscles.Where(muscle => !_db.Muscles.Any(m => m.Id == muscle.Id)))
+                // {
+                //     _db.Muscles.Add(new Muscle
+                //     {
+                //         Id = muscle.Id,
+                //         Name = muscle.Name,
+                //         MuscleGroupId = 1 // موقت
+                //     });
+                // }
 
                 // Equipments
                 foreach (var eq in ex.Equipments.Where(eq => !_db.Equipment.Any(m => m.Id == eq.Id)))
@@ -103,19 +102,19 @@ public class FitaminImporter
                     _db.Equipment.Add(new Equipment
                     {
                         Id = eq.Id,
-                        Name = eq.Name
+                        Name = eq.Name,
                     });
                 }
 
                 // Focus Areas
-                foreach (var fa in ex.FocusAreas.Where(fa => !_db.FocusAreas.Any(f => f.Id == fa.Id)))
-                {
-                    _db.FocusAreas.Add(new FocusArea
-                    {
-                        Id = fa.Id,
-                        Name = fa.Name
-                    });
-                }
+                // foreach (var fa in ex.FocusAreas.Where(fa => !_db.FocusAreas.Any(f => f.Id == fa.Id)))
+                // {
+                //     _db.FocusAreas.Add(new FocusArea
+                //     {
+                //         Id = fa.Id,
+                //         Name = fa.Name,
+                //     });
+                // }
             }
 
             await _db.SaveChangesAsync();
