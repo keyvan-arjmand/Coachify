@@ -10,14 +10,18 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add DbContext
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Coachify;Integrated Security=True;Trust Server Certificate=True"));
+    options.UseSqlServer(
+        "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Coachify;Integrated Security=True;Trust Server Certificate=True"));
+
 builder.Services.AddHttpClient();
 // Add Controllers
 builder.Services.AddControllers();
 
 // Add Swagger/OpenAPI
 builder.Services.AddEndpointsApiExplorer();
+
 builder.Services.AddSwaggerGen();
+
 // اگر سرویس‌های دیگه نیاز داری، اینجا اضافه کن
 builder.Services.AddScoped<FitaminImporter>();
 
